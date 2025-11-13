@@ -1,36 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ChatGPT Clone
+
+A modern, ChatGPT-like interface built with Next.js 16, TypeScript, and shadcn/ui.
+
+## Features
+
+- 🎨 **Modern UI**: Clean, ChatGPT-inspired interface with shadcn/ui components
+- 💬 **Real-time Chat**: Interactive chat interface with message history
+- 🎯 **TypeScript**: Fully typed for better developer experience
+- 🌙 **Dark Mode**: Automatic dark mode support
+- 📱 **Responsive**: Works seamlessly on desktop and mobile devices
+- ⚡ **Fast**: Built with Next.js 16 App Router for optimal performance
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+ 
+- npm, yarn, or pnpm
+
+### Installation
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+chatbot/
+├── app/
+│   ├── api/
+│   │   └── chat/
+│   │       └── route.ts      # Chat API endpoint
+│   ├── globals.css           # Global styles with shadcn/ui theme
+│   ├── layout.tsx            # Root layout
+│   └── page.tsx              # Main chat page
+├── components/
+│   ├── ui/                   # shadcn/ui components
+│   │   ├── button.tsx
+│   │   ├── input.tsx
+│   │   ├── scroll-area.tsx
+│   │   ├── separator.tsx
+│   │   └── textarea.tsx
+│   ├── chat-interface.tsx    # Main chat component
+│   ├── chat-input.tsx        # Chat input component
+│   ├── chat-message.tsx      # Message display component
+│   ├── chat-sidebar.tsx      # Sidebar component (optional)
+│   └── markdown.tsx          # Markdown renderer
+└── lib/
+    └── utils.ts              # Utility functions
+```
 
-## Learn More
+## Customization
 
-To learn more about Next.js, take a look at the following resources:
+### Integrating with AI Services
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The current implementation includes a simple demo response system. To integrate with a real AI service (OpenAI, Anthropic, etc.), update `app/api/chat/route.ts`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```typescript
+// Example with OpenAI
+import OpenAI from 'openai'
 
-## Deploy on Vercel
+const openai = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+})
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+export async function POST(request: NextRequest) {
+  const { messages } = await request.json()
+  
+  const completion = await openai.chat.completions.create({
+    model: "gpt-4",
+    messages: messages,
+  })
+  
+  return NextResponse.json({ 
+    message: completion.choices[0].message.content 
+  })
+}
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Styling
+
+The project uses Tailwind CSS with shadcn/ui. Customize colors and themes in `app/globals.css`.
+
+## Technologies Used
+
+- **Next.js 16**: React framework with App Router
+- **TypeScript**: Type-safe JavaScript
+- **shadcn/ui**: High-quality React components
+- **Tailwind CSS**: Utility-first CSS framework
+- **Lucide React**: Beautiful icon library
+
+## License
+
+MIT
